@@ -1,12 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bubble Consult</title>
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
-    
+    <!-- Header -->
+    <header class="header">
+        <div class="container header__inner">
+            <img src="./assets/nav_logo.png" alt="Bubble Consult logo" class="header__logo">
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+                <span class="nav-toggle__line"></span>
+                <span class="nav-toggle__line"></span>
+                <span class="nav-toggle__line"></span>
+            </button>
+
+            <nav class="nav" id="primary-navigation">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#" class="nav__link">Projects</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">Services</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">About Us</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">Blog</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">Shop</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">Pages</a></li>
+                </ul>
+            </nav>
+
+            <a href="#" class="btn get-in-touch">Get In Touch</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero__inner">
+            <div class="hero__image">
+                <img src="./assets/header.png" alt="Hero Image">
+            </div>
+            <div class="hero__content">
+                <img src="./assets/nav_logo.png" alt="Bubble Consult logo" class="hero__logo">
+
+                <p class="hero__text">Take Your Business to the Next Level</p>
+                <div class="hero__buttons">
+                    <a href="#" class="btn btn--primary hero__button">Get Quote</a>
+                    <a href="#" class="btn btn--secondary hero__button">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands">
+        <div class="container brands__inner">
+            <p class="brands__title">Brands we've worked with</p>
+            <div class="brands__divider"></div>
+            <ul class="brands__list">
+                <li class="brands__item"><img src="./assets/brand2.png" alt="Brand 1 logo"></li>
+                <li class="brands__item"><img src="./assets/brand2.png" alt="Brand 2 logo"></li>
+                <li class="brands__item"><img src="./assets/brand3.png" alt="Brand 3 logo"></li>
+                <li class="brands__item"><img src="./assets/brand3.png" alt="Brand 4 logo"></li>
+                <li class="brands__item"><img src="./assets/brand4.jfif" alt="Brand 5 logo"></li>
+                <li class="brands__item"><img src="./assets/brand5.png" alt="Brand 6 logo"></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="welcome">
+        <div class="container welcome__inner">
+            <div class="welcome__content">
+                <h2 class="welcome__title">Welcome To The Creative Bubble.</h2>
+                <p class="welcome__lead">Creating Innovative Solutions for Your Business</p>
+                <p class="welcome__text">We specialize in delivering top-notch digital solutions that drive growth and innovation.</p>
+                <a href="#" class="btn btn--primary">Know about us</a>
+            </div>
+
+            <div class="welcome__image">
+                <img src="./assets/main.png" alt="Blue 3D bubble cluster">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            var toggleButton = document.querySelector('.nav-toggle');
+            var nav = document.querySelector('.nav');
+            var navLinks = document.querySelectorAll('.nav__link');
+
+            if (!toggleButton || !nav) {
+                return;
+            }
+
+            function closeNav() {
+                nav.classList.remove('nav--open');
+                toggleButton.classList.remove('nav-toggle--open');
+                toggleButton.setAttribute('aria-expanded', 'false');
+            }
+
+            toggleButton.addEventListener('click', function () {
+                var isOpen = nav.classList.toggle('nav--open');
+                toggleButton.classList.toggle('nav-toggle--open', isOpen);
+                toggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            navLinks.forEach(function (link) {
+                link.addEventListener('click', closeNav);
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 768) {
+                    closeNav();
+                }
+            });
+        })();
+    </script>
 </body>
+
 </html>

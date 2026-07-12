@@ -15,7 +15,8 @@
         <div class="container header__inner">
             <img src="./assets/nav_logo.png" alt="Bubble Consult logo" class="header__logo">
 
-            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
+                aria-controls="primary-navigation">
                 <span class="nav-toggle__line"></span>
                 <span class="nav-toggle__line"></span>
                 <span class="nav-toggle__line"></span>
@@ -76,7 +77,8 @@
             <div class="welcome__content">
                 <h2 class="welcome__title">Welcome To The Creative Bubble.</h2>
                 <p class="welcome__lead">Creating Innovative Solutions for Your Business</p>
-                <p class="welcome__text">We specialize in delivering top-notch digital solutions that drive growth and innovation.</p>
+                <p class="welcome__text">We specialize in delivering top-notch digital solutions that drive growth and
+                    innovation.</p>
                 <a href="#" class="btn btn--primary">Know about us</a>
             </div>
 
@@ -86,11 +88,233 @@
         </div>
     </section>
 
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container services__inner">
+            <h2 class="services__title">Our Services</h2>
+            <div class="services__grid">
+                <div class="service-card">
+                    <img src="./assets/service1.jpeg" alt="Service 1" class="service-card__image">
+                    <h3 class="service-card__title">Brand strategy</h3>
+                    <p class="service-card__description">Brand strategy and development to enhance your brand's
+                        identity.</p>
+                    <p class="service-card__info">More information</p>
+                </div>
+                <div class="service-card">
+                    <img src="./assets/service2.png" alt="Service 2" class="service-card__image">
+                    <h3 class="service-card__title">Brand Design</h3>
+                    <p class="service-card__description">Creating visually compelling brand identities and designs to
+                        effectively communicate your brand's message.</p>
+                    <p class="service-card__info">More information</p>
+
+                </div>
+                <div class="service-card">
+                    <img src="./assets/service3.png" alt="Service 3" class="service-card__image">
+                    <h3 class="service-card__title">Digital Marketing</h3>
+                    <p class="service-card__description">Creating effective marketing strategies to boost your online
+                        presence.</p>
+                    <p class="service-card__info">More information</p>
+
+                </div>
+                <div class="service-card">
+                    <img src="./assets/service4.jpeg" alt="Service 4" class="service-card__image">
+                    <h3 class="service-card__title">Automation</h3>
+                    <p class="service-card__description">Implementing automated solutions to streamline your business
+                        processes and improve efficiency.</p>
+                    <p class="service-card__info">More information</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container contact__inner">
+            <div class="contact__content">
+                <h2 class="contact__title">Contact Us</h2>
+                <p class="contact__text">Drop your contact details</p>
+
+                <form action="#" method="post" class="contact__form" novalidate>
+                    <div class="contact__field-group">
+                        <div class="contact__input-row">
+                            <span class="contact__icon">+91</span>
+                            <input type="tel" name="number" placeholder="Enter your phone number" class="contact__input"
+                                aria-label="Phone number">
+                        </div>
+                        <p class="contact__error" data-error-for="number"></p>
+                    </div>
+
+                    <div class="contact__field-group">
+                        <div class="contact__input-row">
+                            <span class="contact__icon">@</span>
+                            <input type="email" name="email" placeholder="Enter your email" class="contact__input"
+                                aria-label="Email address">
+                        </div>
+                        <p class="contact__error" data-error-for="email"></p>
+                    </div>
+
+                    <p class="contact__label">Write us a message</p>
+                    <div class="contact__field-group">
+                        <textarea name="message" placeholder="" class="contact__textarea"
+                            aria-label="Message"></textarea>
+                        <p class="contact__error" data-error-for="message"></p>
+                    </div>
+
+                    <button type="submit" class="contact__button">Submit</button>
+                </form>
+            </div>
+
+            <div class="contact__image">
+                <img src="./assets/contact.png" alt="Contact shape image">
+            </div>
+        </div>
+    </section>
+    <!-- Teams section -->
+    <section class="teams">
+        <div class="container teams__inner">
+            <h2 class="teams__title">The Bubble Team</h2>
+            <div class="teams__flex">
+                <div class="team-card">
+                    <img src="./assets/team1.png" alt="Team member 1" class="team-card__image">
+                    <h3 class="team-card__name">John Doe</h3>
+                    <p class="team-card__role">CEO</p>
+                </div>
+                <div class="team-card">
+                    <img src="./assets/team2.png" alt="Team member 2" class="team-card__image">
+                    <h3 class="team-card__name">Jane Smith</h3>
+                    <p class="team-card__role">CTO</p>
+                </div>
+                <div class="team-card">
+                    <img src="./assets/team3.png" alt="Team member 3" class="team-card__image">
+                    <h3 class="team-card__name">Emily Johnson</h3>
+                    <p class="team-card__role">Lead Designer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials section -->
+    <section class="testimonials">
+        <div class="container testimonials__inner">
+            <div class="testimonials__media">
+                <img src="./assets/testimonials.png" alt="Testimonial shape image" class="testimonials__image">
+            </div>
+            <div class="testimonials__content">
+                <h2 class="testimonials__title">Testimonials</h2>
+                <div class="testimonials__carousel" aria-label="Testimonials Carousel">
+                    <button class="testimonials__arrow testimonials__arrow--prev" type="button" aria-label="Previous testimonial">&lsaquo;</button>
+                    <div class="testimonials__viewport">
+                        <div class="testimonials__track">
+                            <article class="testimonial-card">
+                                <p class="testimonial-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut.</p>
+                                <p class="testimonial-card__author">- Mr. John Geller</p>
+                            </article>
+                            <article class="testimonial-card">
+                                <p class="testimonial-card__text">Bubble Consult transformed our brand identity and helped us reach new heights in our industry. Their expertise and creativity are unmatched.</p>
+                                <p class="testimonial-card__author">- Alex Brown</p>
+                            </article>
+                            <article class="testimonial-card">
+                                <p class="testimonial-card__text">Working with Bubble Consult was a game-changer for our marketing strategy. Their innovative approach and attention to detail made all the difference.</p>
+                                <p class="testimonial-card__author">- Sarah Lee</p>
+                            </article>
+                        </div>
+                    </div>
+                    <button class="testimonials__arrow testimonials__arrow--next" type="button" aria-label="Next testimonial">&rsaquo;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blogs section -->
+    <section class="blogs">
+        <div class="container blogs__inner">
+            <h2 class="blogs__title">Blog & Articles</h2>
+            <div class="blogs__flex">
+                <div class="blog-card">
+                    <img src="./assets/blog1.png" alt="Blog 1" class="blog-card__image">
+                    <p class="blog-card__description">Lorem ipsum dolor sit Lorem ipsum dolor</p>
+                </div>
+                <div class="blog-card">
+                    <img src="./assets/blog2.png" alt="Blog 2" class="blog-card__image">
+                    <p class="blog-card__description">Lorem ipsum dolor sit Lorem ipsum dolor</p>
+                </div>
+                <div class="blog-card">
+                    <img src="./assets/blog3.png" alt="Blog 3" class="blog-card__image">
+                    <p class="blog-card__description">Lorem ipsum dolor sit Lorem ipsum dolor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer section -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__top">
+                <div class="footer__newsletter">
+                    <img src="./assets/nav_logo.png" alt="Bubble Consult logo" class="footer__logo-title">
+                    <p class="footer__lead">Join our newsletter to stay up to date on features and releases.</p>
+                    <form class="footer__subscribe" action="#" method="post">
+                        <input type="email" placeholder="Enter your email" class="footer__input" aria-label="Email address" />
+                        <button class="footer__button" type="submit">Subscribe</button>
+                    </form>
+                    <p class="footer__note">By subscribing you agree to our <a href="#">Privacy Policy</a> and provide consent to receive updates from our company.</p>
+                </div>
+
+                <div class="footer__links-group">
+                    <h4 class="footer__heading">Links</h4>
+                    <ul class="footer__list">
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Team</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__links-group">
+                    <h4 class="footer__heading">Resources</h4>
+                    <ul class="footer__list">
+                        <li><a href="#">Testimonial</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Medium</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__social">
+                    <h4 class="footer__heading">Follow Us</h4>
+                    <ul class="footer__social-list">
+                        <li><a href="#"><img src="./assets/f_facebook.png" alt="Facebook" class="footer__icon">Facebook</a></li>
+                        <li><a href="#"><img src="./assets/f_instagram.png" alt="Instagram" class="footer__icon">Instagram</a></li>
+                        <li><a href="#"><img src="./assets/f_twitter.png" alt="Twitter" class="footer__icon">Twitter</a></li>
+                        <li><a href="#"><img src="./assets/f_linkedin.png" alt="LinkedIn" class="footer__icon">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p class="footer__copyright">©2026, All right reserved.</p>
+                <div class="footer__legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
     <script>
         (function () {
             var toggleButton = document.querySelector('.nav-toggle');
             var nav = document.querySelector('.nav');
             var navLinks = document.querySelectorAll('.nav__link');
+            var contactForm = document.querySelector('.contact__form');
+            var testimonialsTrack = document.querySelector('.testimonials__track');
+            var testimonialSlides = document.querySelectorAll('.testimonial-card');
+            var prevTestimonialButton = document.querySelector('.testimonials__arrow--prev');
+            var nextTestimonialButton = document.querySelector('.testimonials__arrow--next');
+            var testimonialIndex = 0;
+            var testimonialInterval;
 
             if (!toggleButton || !nav) {
                 return;
@@ -117,6 +341,101 @@
                     closeNav();
                 }
             });
+
+            function showFieldError(fieldName, message) {
+                var errorNode = document.querySelector('[data-error-for="' + fieldName + '"]');
+                if (!errorNode) {
+                    return;
+                }
+                errorNode.textContent = message;
+            }
+
+            function clearFieldError(fieldName) {
+                showFieldError(fieldName, '');
+            }
+
+            function showPopup() {
+                alert('Thank you! Your form was submitted successfully.');
+            }
+
+            function renderTestimonialSlide(index) {
+                if (!testimonialsTrack || !testimonialSlides.length) {
+                    return;
+                }
+
+                testimonialIndex = (index + testimonialSlides.length) % testimonialSlides.length;
+                testimonialsTrack.style.transform = 'translateX(-' + (testimonialIndex * 100) + '%)';
+            }
+
+            function startTestimonialAutoScroll() {
+                if (!testimonialsTrack || testimonialSlides.length < 2) {
+                    return;
+                }
+
+                window.clearInterval(testimonialInterval);
+                testimonialInterval = window.setInterval(function () {
+                    renderTestimonialSlide(testimonialIndex + 1);
+                }, 4500);
+            }
+
+            if (prevTestimonialButton) {
+                prevTestimonialButton.addEventListener('click', function () {
+                    renderTestimonialSlide(testimonialIndex - 1);
+                    startTestimonialAutoScroll();
+                });
+            }
+
+            if (nextTestimonialButton) {
+                nextTestimonialButton.addEventListener('click', function () {
+                    renderTestimonialSlide(testimonialIndex + 1);
+                    startTestimonialAutoScroll();
+                });
+            }
+
+            renderTestimonialSlide(0);
+            startTestimonialAutoScroll();
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+
+                    var phoneInput = contactForm.elements.number;
+                    var emailInput = contactForm.elements.email;
+                    var messageInput = contactForm.elements.message;
+
+                    var phoneValue = phoneInput.value.trim();
+                    var emailValue = emailInput.value.trim();
+                    var messageValue = messageInput.value.trim();
+
+                    var isValid = true;
+
+                    clearFieldError('number');
+                    clearFieldError('email');
+                    clearFieldError('message');
+
+                    if (!/^\+?[0-9\s-]{7,15}$/.test(phoneValue)) {
+                        showFieldError('number', 'Enter a valid phone number.');
+                        isValid = false;
+                    }
+
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+                        showFieldError('email', 'Enter a valid email address.');
+                        isValid = false;
+                    }
+
+                    if (messageValue.length < 10) {
+                        showFieldError('message', 'Message must be at least 10 characters.');
+                        isValid = false;
+                    }
+
+                    if (!isValid) {
+                        return;
+                    }
+
+                    contactForm.reset();
+                    showPopup();
+                });
+            }
         })();
     </script>
 </body>

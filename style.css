@@ -407,15 +407,6 @@ ul {
   flex: 1;
 }
 
-.brands__item img {
-  width: 3.4375rem;
-  opacity: .8;
-  transition: opacity .3s;
-}
-
-.brands__item img:hover {
-  opacity: 1;
-}
 
 @media (max-width: 768px) {
   .brands__inner {

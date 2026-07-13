@@ -140,6 +140,7 @@
                     <div class="contact__field-group">
                         <div class="contact__input-row">
                             <span class="contact__icon">+91</span>
+                            <!-- <img src="./assets/contact_country.png" alt="Country code" class="contact__icon"> -->
                             <input type="tel" name="number" placeholder="Enter your phone number" class="contact__input"
                                 aria-label="Phone number">
                         </div>
@@ -386,7 +387,7 @@
 
                 window.clearInterval(testimonialInterval);
                 testimonialInterval = window.setInterval(function () {
-                    renderTestimonialSlide(testimonialIndex - 1);
+                    renderTestimonialSlide(testimonialIndex + 1);
                 }, 5000);
             }
 

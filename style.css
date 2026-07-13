@@ -445,6 +445,19 @@ ul {
   margin-bottom: 1.875rem;
 }
 
+@media (max-width: 1024px) {
+  .welcome__inner,
+  .contact__inner {
+    overflow: visible;
+  }
+
+  .welcome__image img,
+  .contact__image img {
+    height: auto;
+    object-fit: contain;
+  }
+}
+
 @media (min-width: 901px) {
   .welcome .container.welcome__inner {
     width: 100%;
@@ -481,7 +494,7 @@ ul {
   .welcome__image img {
     width: 100%;
     height: auto;
-    max-width: 26.25rem;
+    max-width: 100%;
     object-fit: contain;
   }
 
@@ -744,7 +757,7 @@ ul {
   }
 
   .contact__image img {
-    max-height: 20rem;
+    max-height: none;
     object-fit: contain;
     object-position: right center;
   }
@@ -1131,6 +1144,14 @@ ul {
   white-space: nowrap;
   font-size: 0.95rem;
   cursor: pointer;
+}
+
+.footer__error {
+  min-height: 1rem;
+  margin-top: -0.35rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  color: #c33434;
 }
 
 .footer__note {

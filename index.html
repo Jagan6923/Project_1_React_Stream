@@ -233,15 +233,15 @@
             <div class="blogs__flex">
                 <div class="blog-card">
                     <img src="./assets/blog1.png" alt="Blog 1" class="blog-card__image">
-                    <p class="blog-card__description">Lorem ipsum dolor sit Lorem ipsum dolor</p>
+                    <p class="blog-card__description">How to get better audience reach and engagement</p>
                 </div>
                 <div class="blog-card">
                     <img src="./assets/blog2.png" alt="Blog 2" class="blog-card__image">
-                    <p class="blog-card__description">Lorem ipsum dolor sit Lorem ipsum dolor</p>
+                    <p class="blog-card__description">Tips for creating compelling content that converts</p>
                 </div>
                 <div class="blog-card">
                     <img src="./assets/blog3.png" alt="Blog 3" class="blog-card__image">
-                    <p class="blog-card__description">Lorem ipsum dolor sit Lorem ipsum dolor</p>
+                    <p class="blog-card__description">Strategies for maximizing your social media impact</p>
                 </div>
             </div>
         </div>
@@ -258,6 +258,7 @@
                         <input type="email" placeholder="Enter your email" class="footer__input" aria-label="Email address" />
                         <button class="footer__button" type="submit">Subscribe</button>
                     </form>
+                    <p class="footer__error" aria-live="polite"></p>
                     <p class="footer__note">By subscribing you agree to our <a href="#">Privacy Policy</a> and provide consent to receive updates from our company.</p>
                 </div>
 
@@ -309,6 +310,9 @@
             var nav = document.querySelector('.nav');
             var navLinks = document.querySelectorAll('.nav__link');
             var contactForm = document.querySelector('.contact__form');
+            var footerSubscribeForm = document.querySelector('.footer__subscribe');
+            var footerEmailInput = document.querySelector('.footer__input');
+            var footerErrorNode = document.querySelector('.footer__error');
             var testimonialsTrack = document.querySelector('.testimonials__track');
             var testimonialSlides = document.querySelectorAll('.testimonial-card');
             var prevTestimonialButton = document.querySelector('.testimonials__arrow--prev');
@@ -356,6 +360,13 @@
 
             function showPopup() {
                 alert('Thank you! Your form was submitted successfully.');
+            }
+
+            function showFooterError(message) {
+                if (!footerErrorNode) {
+                    return;
+                }
+                footerErrorNode.textContent = message;
             }
 
             function renderTestimonialSlide(index) {
@@ -434,6 +445,24 @@
 
                     contactForm.reset();
                     showPopup();
+                });
+            }
+
+            if (footerSubscribeForm && footerEmailInput) {
+                footerSubscribeForm.addEventListener('submit', function (event) {
+                    event.preventDefault();
+
+                    var emailValue = footerEmailInput.value.trim();
+
+                    showFooterError('');
+
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+                        showFooterError('Enter a valid email address.');
+                        return;
+                    }
+
+                    footerSubscribeForm.reset();
+                    alert('Thanks for subscribing!!!');
                 });
             }
         })();

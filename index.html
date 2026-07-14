@@ -136,7 +136,7 @@
                 <h2 class="contact__title">Contact Us</h2>
                 <p class="contact__text">Drop your contact details</p>
 
-                <form action="#" method="post" class="contact__form" novalidate>
+                <form action="#" method="post" class="contact__form">
                     <div class="contact__field-group">
                         <div class="contact__input-row">
                             <span class="contact__icon">+91</span>
@@ -307,137 +307,129 @@
     </footer>
 
     <script>
-        (function () {
-            var toggleButton = document.querySelector('.nav-toggle');
-            var nav = document.querySelector('.nav');
-            var navLinks = document.querySelectorAll('.nav__link');
-            var contactForm = document.querySelector('.contact__form');
-            var footerSubscribeForm = document.querySelector('.footer__subscribe');
-            var footerEmailInput = document.querySelector('.footer__input');
-            var footerErrorNode = document.querySelector('.footer__error');
-            var testimonialsTrack = document.querySelector('.testimonials__track');
-            var testimonialSlides = document.querySelectorAll('.testimonial-card');
-            var prevTestimonialButton = document.querySelector('.testimonials__arrow--prev');
-            var nextTestimonialButton = document.querySelector('.testimonials__arrow--next');
-            var testimonialIndex = 0;
-            var testimonialInterval;
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-            if (!toggleButton || !nav) {
-                return;
-            }
-
-            function closeNav() {
-                nav.classList.remove('nav--open');
-                toggleButton.classList.remove('nav-toggle--open');
-                toggleButton.setAttribute('aria-expanded', 'false');
-            }
-
-            toggleButton.addEventListener('click', function () {
-                var isOpen = nav.classList.toggle('nav--open');
-                toggleButton.classList.toggle('nav-toggle--open', isOpen);
-                toggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            });
-
-            navLinks.forEach(function (link) {
-                link.addEventListener('click', closeNav);
-            });
-
-            window.addEventListener('resize', function () {
-                if (window.innerWidth > 768) {
-                    closeNav();
+            const setText = (selector, text) => {
+                const node = document.querySelector(selector);
+                if (node) {
+                    node.textContent = text;
                 }
-            });
+            };
 
-            function showFieldError(fieldName, message) {
-                var errorNode = document.querySelector('[data-error-for="' + fieldName + '"]');
-                if (!errorNode) {
-                    return;
-                }
-                errorNode.textContent = message;
-            }
+            const clearContactErrors = () => {
+                setText('[data-error-for="number"]', '');
+                setText('[data-error-for="email"]', '');
+                setText('[data-error-for="message"]', '');
+            };
 
-            function clearFieldError(fieldName) {
-                showFieldError(fieldName, '');
-            }
+            function initNav() {
+                const toggleButton = document.querySelector('.nav-toggle');
+                const nav = document.querySelector('.nav');
+                const navLinks = document.querySelectorAll('.nav__link');
 
-            function showPopup() {
-                alert('Thank you! Your form was submitted successfully.');
-            }
-
-            function showFooterError(message) {
-                if (!footerErrorNode) {
-                    return;
-                }
-                footerErrorNode.textContent = message;
-            }
-
-            function renderTestimonialSlide(index) {
-                if (!testimonialsTrack || !testimonialSlides.length) {
+                if (!toggleButton || !nav) {
                     return;
                 }
 
-                testimonialIndex = (index + testimonialSlides.length) % testimonialSlides.length;
-                testimonialsTrack.style.transform = 'translateX(-' + (testimonialIndex * 100) + '%)';
-            }
+                const closeNav = () => {
+                    nav.classList.remove('nav--open');
+                    toggleButton.classList.remove('nav-toggle--open');
+                    toggleButton.setAttribute('aria-expanded', 'false');
+                };
 
-            function startTestimonialAutoScroll() {
-                if (!testimonialsTrack || testimonialSlides.length < 2) {
-                    return;
-                }
+                toggleButton.addEventListener('click', () => {
+                    const isOpen = nav.classList.toggle('nav--open');
+                    toggleButton.classList.toggle('nav-toggle--open', isOpen);
+                    toggleButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
 
-                window.clearInterval(testimonialInterval);
-                testimonialInterval = window.setInterval(function () {
-                    renderTestimonialSlide(testimonialIndex + 1);
-                }, 5000);
-            }
+                navLinks.forEach((link) => {
+                    link.addEventListener('click', closeNav);
+                });
 
-            if (prevTestimonialButton) {
-                prevTestimonialButton.addEventListener('click', function () {
-                    renderTestimonialSlide(testimonialIndex - 1);
-                    startTestimonialAutoScroll();
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth > 768) {
+                        closeNav();
+                    }
                 });
             }
 
-            if (nextTestimonialButton) {
-                nextTestimonialButton.addEventListener('click', function () {
-                    renderTestimonialSlide(testimonialIndex + 1);
-                    startTestimonialAutoScroll();
-                });
+            function initTestimonials() {
+                const track = document.querySelector('.testimonials__track');
+                const slides = document.querySelectorAll('.testimonial-card');
+                const prevButton = document.querySelector('.testimonials__arrow--prev');
+                const nextButton = document.querySelector('.testimonials__arrow--next');
+                let index = 0;
+                let timer;
+
+                if (!track || slides.length < 1) {
+                    return;
+                }
+
+                const render = (newIndex) => {
+                    index = (newIndex + slides.length) % slides.length;
+                    track.style.transform = `translateX(-${index * 100}%)`;
+                };
+
+                const startAutoScroll = () => {
+                    if (slides.length < 2) {
+                        return;
+                    }
+
+                    window.clearInterval(timer);
+                    timer = window.setInterval(() => {
+                        render(index + 1);
+                    }, 5000);
+                };
+
+                if (prevButton) {
+                    prevButton.addEventListener('click', () => {
+                        render(index - 1);
+                        startAutoScroll();
+                    });
+                }
+
+                if (nextButton) {
+                    nextButton.addEventListener('click', () => {
+                        render(index + 1);
+                        startAutoScroll();
+                    });
+                }
+
+                render(0);
+                startAutoScroll();
             }
 
-            renderTestimonialSlide(0);
-            startTestimonialAutoScroll();
+            function initContactForm() {
+                const contactForm = document.querySelector('.contact__form');
+                if (!contactForm) {
+                    return;
+                }
 
-            if (contactForm) {
-                contactForm.addEventListener('submit', function (event) {
+                contactForm.addEventListener('submit', (event) => {
                     event.preventDefault();
 
-                    var phoneInput = contactForm.elements.number;
-                    var emailInput = contactForm.elements.email;
-                    var messageInput = contactForm.elements.message;
+                    const phoneValue = contactForm.elements.number.value.trim();
+                    const emailValue = contactForm.elements.email.value.trim();
+                    const messageValue = contactForm.elements.message.value.trim();
+                    let isValid = true;
 
-                    var phoneValue = phoneInput.value.trim();
-                    var emailValue = emailInput.value.trim();
-                    var messageValue = messageInput.value.trim();
-
-                    var isValid = true;
-
-                    clearFieldError('number');
-                    clearFieldError('email');
-                    clearFieldError('message');
+                    clearContactErrors();
 
                     if (!/^\+?[0-9\s-]{7,15}$/.test(phoneValue)) {
-                        showFieldError('number', 'Enter a valid phone number.');
+                        setText('[data-error-for="number"]', 'Enter a valid phone number.');
                         isValid = false;
                     }
 
-                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-                        showFieldError('email', 'Enter a valid email address.');
+                    if (!emailRegex.test(emailValue)) {
+                        setText('[data-error-for="email"]', 'Enter a valid email address.');
                         isValid = false;
                     }
 
                     if (messageValue.length < 10) {
-                        showFieldError('message', 'Message must be at least 10 characters.');
+                        setText('[data-error-for="message"]', 'Message must be at least 10 characters.');
                         isValid = false;
                     }
 
@@ -446,28 +438,39 @@
                     }
 
                     contactForm.reset();
-                    showPopup();
+                    alert('Thank you! Your form was submitted successfully.');
                 });
             }
 
-            if (footerSubscribeForm && footerEmailInput) {
-                footerSubscribeForm.addEventListener('submit', function (event) {
+            function initFooterSubscribe() {
+                const subscribeForm = document.querySelector('.footer__subscribe');
+                const emailInput = document.querySelector('.footer__input');
+
+                if (!subscribeForm || !emailInput) {
+                    return;
+                }
+
+                subscribeForm.addEventListener('submit', (event) => {
                     event.preventDefault();
 
-                    var emailValue = footerEmailInput.value.trim();
+                    const emailValue = emailInput.value.trim();
+                    setText('.footer__error', '');
 
-                    showFooterError('');
-
-                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-                        showFooterError('Enter a valid email address.');
+                    if (!emailRegex.test(emailValue)) {
+                        setText('.footer__error', 'Enter a valid email address.');
                         return;
                     }
 
-                    footerSubscribeForm.reset();
+                    subscribeForm.reset();
                     alert('Thanks for subscribing!!!');
                 });
             }
-        })();
+
+            initNav();
+            initTestimonials();
+            initContactForm();
+            initFooterSubscribe();
+        });
     </script>
 </body>
 
